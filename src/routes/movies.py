@@ -19,7 +19,7 @@ from schemas.movies import (
     MovieCreateSchema,
     MovieDetailSchema,
     MovieListItemSchema,
-    MoviesListResponseSchema,
+    MovieListResponseSchema,
     MovieUpdateSchema,
 )
 
@@ -64,7 +64,7 @@ async def _get_or_create_entities(
     return [entities_by_name[name] for name in unique_names]
 
 
-@router.get("/movies/", response_model=MoviesListResponseSchema)
+@router.get("/movies/", response_model=MovieListResponseSchema)
 async def get_movies(
         page: int = Query(default=1, ge=1),
         per_page: int = Query(default=10, ge=1, le=20),
